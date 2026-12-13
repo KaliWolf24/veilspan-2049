@@ -1,46 +1,47 @@
-/* Loads the site's JPEG art from base64 text copies (assets/*.jpg.b64).
-   Used only if the real .jpg files are not present next to the site. */
+/* Veilspan image loader.
+   Every <img data-img="assets/X.jpg"> starts with a transparent placeholder.
+   If the real JPEG exists, it is used directly. If not (for example when the
+   repo only holds base64 text copies), the matching assets/X.jpg.b64 is fetched
+   and shown instead. */
 (function () {
+  var PH = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
   var cache = {};
-  function b64src(src) {
-    if (!src || src.indexOf("data:") === 0 || !/\.jpg$/.test(src)) return null;
-    return src + ".b64";
-  }
-  function load(src) {
-    var b = b64src(src);
-    if (!b) return Promise.resolve(src);
+  var mode = null; // "jpg" or "b64"
+  var waiting = [];
+  function apply(img) {
+    var src = img.getAttribute("data-img");
+    if (!src || img.getAttribute("data-done") === src) return;
+    img.setAttribute("data-done", src);
+    if (mode === "jpg" || !/\.jpg$/.test(src)) { img.src = src; return; }
+    var b = src + ".b64";
     if (!cache[b]) {
-      cache[b] = fetch(b).then(function (r) { if (!r.ok) throw new Error("missing " + b); return r.text(); })
+      cache[b] = fetch(b).then(function (r) { if (!r.ok) throw new Error(b); return r.text(); })
         .then(function (t) { return "data:image/jpeg;base64," + t.trim(); });
     }
-    return cache[b];
+    cache[b].then(function (d) { if (img.getAttribute("data-img") === src) img.src = d; })
+      .catch(function () { img.src = src; });
   }
-  function fix(img) {
-    var src = img.getAttribute("src");
-    if (!b64src(src)) return;
-    img.setAttribute("data-orig", src);
-    load(src).then(function (d) { img.src = d; }).catch(function () {});
+  function scan(root) {
+    if (root.nodeType !== 1) return;
+    if (root.tagName === "IMG" && root.hasAttribute("data-img")) waiting.push(root);
+    if (root.querySelectorAll) root.querySelectorAll("img[data-img]").forEach(function (i) { waiting.push(i); });
+    flush();
   }
-  // If the real jpg exists, keep normal loading. Otherwise swap in base64 copies.
+  function flush() {
+    if (!mode) return;
+    waiting.splice(0).forEach(apply);
+  }
+  new MutationObserver(function (muts) {
+    muts.forEach(function (m) {
+      m.addedNodes.forEach(scan);
+      if (m.type === "attributes") waiting.push(m.target);
+    });
+    flush();
+  }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-img"] });
+  document.querySelectorAll("img[data-img]").forEach(function (i) { waiting.push(i); });
   fetch("assets/cover.jpg", { method: "HEAD" }).then(function (r) {
     var type = r.headers.get("content-type") || "";
-    if (r.ok && type.indexOf("image/") === 0) return;
-    start();
-  }).catch(function () { start(); });
-  function start() {
-    document.querySelectorAll("img").forEach(fix);
-    new MutationObserver(function (muts) {
-      muts.forEach(function (m) {
-        m.addedNodes.forEach(function (n) {
-          if (n.nodeType !== 1) return;
-          if (n.tagName === "IMG") fix(n);
-          n.querySelectorAll && n.querySelectorAll("img").forEach(fix);
-        });
-        if (m.type === "attributes" && m.target.tagName === "IMG") {
-          var s = m.target.getAttribute("src");
-          if (b64src(s)) fix(m.target);
-        }
-      });
-    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
-  }
+    mode = (r.ok && type.indexOf("image/") === 0) ? "jpg" : "b64";
+  }).catch(function () { mode = "b64"; }).then(flush);
+  void PH;
 })();

@@ -438,12 +438,12 @@ function buildStatic() {
       return '<button class="chip" data-mode="' + x.id + '" aria-pressed="false" style="--c:' + x.pal.a1 + '"><span class="dot" style="background:' + x.pal.a1 + ';box-shadow:0 0 10px ' + x.pal.a1 + '"></span>' + esc(x.short) + "</button>";
     }).join("");
   $("artStack").innerHTML = DIMS.map(function (x) {
-    return '<div class="art" data-dim="' + x.id + '"><img src="' + x.art + '" alt="' + esc(x.name + ": " + x.tag) + '" loading="' + (x.id === "lumeria" ? "eager" : "lazy") + '" decoding="async"></div>';
+    return '<div class="art" data-dim="' + x.id + '"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-img="' + x.art + '" alt="' + esc(x.name + ": " + x.tag) + '" loading="' + (x.id === "lumeria" ? "eager" : "lazy") + '" decoding="async"></div>';
   }).join("");
   $("founders").innerHTML = FOUNDERS.map(function (f) {
     const fd = dimOf(f.dim);
     return '<div class="card glass" style="border-color:' + fd.pal.a1 + '66">' +
-      '<img src="' + fd.portrait + '" alt="Portrait of ' + esc(f.name) + '" loading="lazy" decoding="async">' +
+      '<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-img="' + fd.portrait + '" alt="Portrait of ' + esc(f.name) + '" loading="lazy" decoding="async">' +
       '<div class="card-body"><div class="kicker" style="color:' + fd.pal.a1 + '">' + esc(fd.name) + "</div>" +
       '<div class="card-name">' + esc(f.name) + '</div><div class="card-title">' + esc(f.title) + "</div>" +
       '<div class="row"><button class="btn quiet sm" data-open-founder="' + f.dim + '">Open profile</button>' +
@@ -495,8 +495,8 @@ function renderForge() {
   card.style.borderColor = chd.pal.a1 + "88"; card.style.boxShadow = "0 0 70px " + chd.pal.a1 + "22";
   card.classList.remove("fade"); void card.offsetWidth; card.classList.add("fade");
   const portrait = ch.portrait
-    ? '<img src="' + ch.portrait + '" alt="Portrait of ' + esc(ch.name) + '">'
-    : '<img src="' + chd.art + '" alt="The dimension ' + esc(chd.name) + '"><div class="shade"></div><div class="sig">' + sigil(ch.seed, chd.pal.a1, chd.pal.a2, 190) + "</div>";
+    ? '<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-img="' + ch.portrait + '" alt="Portrait of ' + esc(ch.name) + '">'
+    : '<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-img="' + chd.art + '" alt="The dimension ' + esc(chd.name) + '"><div class="shade"></div><div class="sig">' + sigil(ch.seed, chd.pal.a1, chd.pal.a2, 190) + "</div>";
   const saved = isSaved(ch);
   card.innerHTML =
     "<div><div class=\"portrait\" style=\"border-color:" + chd.pal.a1 + "66\">" + portrait +
