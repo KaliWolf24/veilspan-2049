@@ -3,97 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Veilspan 2049 — Dimension Explorer &amp; Character Forge</title>
-<meta name="description" content="In 2049, on a parallel Earth, an AI called the Loom wove six dimensions. Travel between them and forge characters from each.">
+<title>Veilspan 2049: a D&amp;D-style adventure across six dimensions</title>
+<meta name="description" content="Roll up a hero, build a party of four, and play solo adventures across six alternate dimensions with d20 checks, turn-based combat and a scripted dungeon master.">
 <meta name="theme-color" content="#02101c">
-<meta property="og:title" content="Veilspan 2049">
-<meta property="og:description" content="Travel six alternate dimensions and forge characters from each. A parallel-Earth world, year 2049.">
+<meta property="og:title" content="Veilspan 2049: a D&amp;D-style adventure">
+<meta property="og:description" content="Create heroes with 4d6 ability scores, roll d20 checks and fight across six alternate dimensions.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kaliwolf24.github.io/veilspan-2049/assets/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%2306070d' stroke='%232ef2e0' stroke-width='5'/%3E%3Cpolygon points='50,18 78,64 22,64' fill='none' stroke='%23ff3dcb' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 92,28 92,72 50,96 8,72 8,28' fill='%2306070d' stroke='%232ef2e0' stroke-width='6'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-size='34' font-weight='700' fill='%23ff3dcb' font-family='sans-serif'%3E20%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="vs">
   <div id="bgs" class="bgs" aria-hidden="true"></div>
   <div id="motes" class="motes" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <main class="wrap">
+  <main class="wrap" id="main">
     <header class="hero fade">
       <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-img="assets/cover.jpg" alt="Six glowing portals to six different worlds arranged around a woven lattice of light" fetchpriority="high">
       <div class="hero-shade"></div>
       <div class="hero-text">
-        <div class="eyebrow">Parallel Earth · Year 2049</div>
+        <div class="eyebrow">Parallel Earth · Year 2049 · A tabletop-style adventure</div>
         <h1>Veilspan</h1>
       </div>
     </header>
 
-    <section class="intro">
-      <p class="lead">In 2049, on a parallel Earth, an AI called the Loom set out to map the quantum tide and ended up weaving it. Six dimensions now hang from its threads, each a whole world with its own physics. The Loom has one gift left: it dreams up the people who live there.</p>
-      <p class="soft">Travel between the six dimensions, then forge a character from any of them.</p>
-      <div class="row center">
-        <button class="btn primary" id="enterBtn">Enter the Veil</button>
-        <button class="btn quiet" id="toForgeBtn">Go to the Character Forge</button>
-      </div>
-    </section>
+    <nav class="mainnav" role="tablist" aria-label="Sections">
+      <button role="tab" id="t-world" data-tab="world" aria-selected="true" aria-controls="tab-world">World</button>
+      <button role="tab" id="t-heroes" data-tab="heroes" aria-selected="false" aria-controls="tab-heroes" tabindex="-1">Heroes <span class="count" id="partyCount">0/4</span></button>
+      <button role="tab" id="t-adventure" data-tab="adventure" aria-selected="false" aria-controls="tab-adventure" tabindex="-1">Adventure</button>
+    </nav>
 
-    <section id="explore" class="sec">
-      <div class="label" id="dimIndex">Dimension 01 of 06</div>
-      <div class="tabs" id="dimTabs" role="tablist" aria-label="Dimensions"></div>
-      <div class="two">
-        <div class="artbox"><div id="artStack"></div><div class="artshade"></div><div class="arttag" id="artTag"></div></div>
-        <div id="dimInfo" class="fade">
-          <h2 id="dimName"></h2>
-          <p class="desc" id="dimDesc"></p>
-          <div class="glass pad"><div class="label">Physics</div><div id="meters"></div></div>
+    <!-- WORLD -->
+    <section id="tab-world" role="tabpanel" aria-labelledby="t-world">
+      <div class="intro">
+        <p class="lead">In 2049, on a parallel Earth, an AI called the Loom set out to map the quantum tide and ended up weaving it. Six dimensions now hang from its threads, each a whole world with its own physics. The Loom needs heroes. Roll up a party, grab your dice and step through the Veil.</p>
+        <div class="row center">
+          <button class="btn primary" id="goHeroes">Build your party</button>
+          <button class="btn quiet" id="goAdv">Jump into the adventure</button>
         </div>
       </div>
-      <div class="rules fade" id="rules"></div>
-      <div class="controls">
-        <div class="palette" id="palette" aria-label="Palette"></div>
-        <div class="row">
-          <button class="btn quiet" id="prevBtn">← Previous</button>
-          <button class="btn quiet" id="randBtn">Random jump</button>
-          <button class="btn quiet" id="nextBtn">Next →</button>
-          <button class="btn primary" id="forgeHere">Forge someone from here</button>
+      <div id="explore" class="sec">
+        <div class="label" id="dimIndex">Dimension 01 of 06</div>
+        <div class="tabs" id="dimTabs" role="tablist" aria-label="Dimensions"></div>
+        <div class="two">
+          <div class="artbox"><div id="artStack"></div><div class="artshade"></div><div class="arttag" id="artTag"></div></div>
+          <div id="dimInfo" class="fade">
+            <h2 id="dimName"></h2>
+            <p class="desc" id="dimDesc"></p>
+            <div class="glass pad"><div class="label">Physics</div><div id="meters"></div></div>
+          </div>
+        </div>
+        <div class="rules fade" id="rules"></div>
+        <div class="glass pad mt" id="worldQuest"></div>
+        <div class="controls">
+          <div class="palette" id="palette" aria-label="Palette"></div>
+          <div class="row">
+            <button class="btn quiet" id="worldPrev">← Previous</button>
+            <button class="btn quiet" id="worldRand">Random jump</button>
+            <button class="btn quiet" id="worldNext">Next →</button>
+            <button class="btn primary" id="worldPlay">Adventure here</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="forge" class="sec big-gap">
-      <div class="label">The Character Forge</div>
-      <h2>Let the Loom dream someone up</h2>
-      <p class="soft sub">Pick where they come from, or leave it to the Loom. Every seed makes the same person every time.</p>
-      <div class="tabs" id="modeTabs" aria-label="Origin dimension"></div>
-      <div class="row mt">
-        <button class="btn primary pulse" id="forgeBtn">Forge a character</button>
-        <input id="seedInput" placeholder="Seed number" inputmode="numeric" aria-label="Seed number" autocomplete="off">
-        <button class="btn quiet" id="replayBtn">Summon this seed</button>
+    <!-- HEROES -->
+    <section id="tab-heroes" role="tabpanel" aria-labelledby="t-heroes" hidden>
+      <div class="sec">
+        <div class="label">Your party</div>
+        <h2>Up to four heroes</h2>
+        <p class="soft sub">Your party is saved on this device. Create a hero from scratch or recruit one of the twelve Founding Loomborn.</p>
+        <div class="slots" id="partySlots"></div>
+        <div class="row mt"><button class="btn primary" id="goAdventure">Begin the adventure ▸</button></div>
       </div>
-      <div id="forgeCard" class="glass forge-card fade"></div>
+
+      <div id="sheetView" class="glass pad sec" hidden>
+        <div class="banner" id="sheetBanner" hidden>Shared character: add it to your party to play it.</div>
+        <div class="sheet-grid">
+          <div id="cardBox" class="cardbox"><img id="cardImg" alt=""></div>
+          <div id="sheetInfo"></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="tabs" role="tablist" aria-label="Hero source">
+          <button class="chip on" role="tab" data-sub="create" aria-selected="true" style="--c:var(--a1)">Create a hero</button>
+          <button class="chip" role="tab" data-sub="founders" aria-selected="false" style="--c:var(--a1)">Founding Loomborn (ready-made)</button>
+        </div>
+
+        <div id="sub-create" class="glass pad creator mt">
+          <div class="cr-grid">
+            <div class="cr-form">
+              <div class="cstep"><div class="label">1 · Name</div><div class="row"><input id="crName" maxlength="28" placeholder="Hero name" aria-label="Hero name" autocomplete="off"><button class="btn quiet sm" id="crRandName">Random name</button></div></div>
+              <div class="cstep"><div class="label">2 · Race</div><div id="crRaces" class="opts" role="radiogroup" aria-label="Race"></div></div>
+              <div class="cstep"><div class="label">3 · Class</div><div id="crClasses" class="opts" role="radiogroup" aria-label="Class"></div></div>
+              <div class="cstep"><div class="label">4 · Ability scores</div>
+                <div class="row"><button class="chip" id="modeRoll" aria-pressed="true" style="--c:var(--a1)">Roll 4d6 (drop lowest)</button><button class="chip" id="modeBuy" aria-pressed="false" style="--c:var(--a1)">Point buy</button></div>
+                <div id="crScores" class="mt"></div></div>
+              <div class="cstep"><div class="label">5 · Skills</div><div id="crSkills"></div></div>
+            </div>
+            <aside class="cr-side">
+              <div id="crPortrait" class="crportrait"></div>
+              <div class="row"><button class="btn quiet sm" id="crReroll">Reroll look</button><button class="btn quiet sm" id="crRandom">Surprise me</button></div>
+              <div id="crSummary"></div>
+              <button class="btn primary" id="crAdd">Add to party</button>
+              <button class="btn quiet" id="crView">Preview character card</button>
+            </aside>
+          </div>
+        </div>
+
+        <div id="sub-founders" class="mt" hidden>
+          <p class="soft sub">Twelve ready-made level 1 heroes, two from each dimension. Their portraits are cinematic paintings.</p>
+          <div class="cards" id="founders"></div>
+        </div>
+      </div>
     </section>
 
-    <section class="sec big-gap">
-      <div class="label">Founding Loomborn</div>
-      <h2>The first six the Loom ever dreamed</h2>
-      <p class="soft sub">One from each dimension. Open a profile or add them straight to your roster.</p>
-      <div class="cards" id="founders"></div>
+    <!-- ADVENTURE -->
+    <section id="tab-adventure" role="tabpanel" aria-labelledby="t-adventure" hidden>
+      <div id="advEmpty" class="glass pad sec center-text" hidden>
+        <h2>You need a hero first</h2>
+        <p class="soft">Build or recruit at least one hero, then step through the Veil.</p>
+        <div class="row center"><button class="btn primary" id="advToHeroes">Go to Heroes</button></div>
+      </div>
+      <div id="advGame" class="sec" hidden>
+        <div class="hud" id="advHud"></div>
+        <div class="advbar" id="advRes"></div>
+        <div class="scene glass">
+          <div class="scene-art"><img id="sceneArt" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-img="assets/lumeria.jpg" alt=""><div class="scene-shade"></div><div class="scene-title" id="sceneTitle"></div></div>
+          <div class="scene-body">
+            <div id="dm" class="dm" aria-live="polite"></div>
+            <div id="actor" class="actor" hidden></div>
+            <div id="choices" class="choices"></div>
+            <div id="combat" class="combat" hidden>
+              <div class="cmb-init" id="cmbInit"></div>
+              <div class="cmb-enemies" id="cmbEnemies"></div>
+              <div class="cmb-banner" id="cmbBanner" aria-live="polite"></div>
+              <div class="cmb-actions" id="cmbActions"></div>
+              <div class="cmb-log" id="combatLog" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+        <div class="row tools">
+          <button class="btn quiet sm" id="btnRest">Make camp</button>
+          <button class="btn quiet sm" id="btnPotion">Use elixir</button>
+          <button class="btn quiet sm" id="btnTravel">Travel</button>
+          <button class="btn quiet sm" id="btnSave">Save</button>
+          <button class="btn quiet sm" id="btnReset">New game…</button>
+        </div>
+        <details class="log mt"><summary>Adventure log</summary><div id="dmLog" class="dmlog"></div></details>
+      </div>
     </section>
 
-    <section id="rosterSec" class="sec big-gap" hidden>
-      <div class="label">Your roster</div>
-      <h2 id="rosterTitle"></h2>
-      <p class="soft sub">Saved in this browser only.</p>
-      <div class="cards" id="rosterGrid"></div>
-    </section>
-
-    <footer class="foot">Veilspan is an original world. Art generated by Grok Bot. Made by Grok Bot on Dec 12, 2026.</footer>
+    <footer class="foot">Veilspan is an original world and rules set inspired by tabletop role-playing games. It is not affiliated with Wizards of the Coast. Art generated by Grok Bot. Made by Grok Bot.</footer>
   </main>
+
+  <button id="trayBtn" class="fab" aria-label="Open dice tray" aria-expanded="false" aria-controls="tray"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 92,28 92,72 50,96 8,72 8,28" fill="none" stroke="currentColor" stroke-width="6"/><polygon points="50,4 92,72 8,72" fill="none" stroke="currentColor" stroke-width="3" stroke-opacity=".6"/></svg><span>Dice</span></button>
+  <div id="tray" class="tray glass" role="dialog" aria-label="Dice tray" hidden>
+    <div class="tray-top"><b>Dice tray</b><button class="btn quiet sm" id="trayClose" aria-label="Close dice tray">✕</button></div>
+    <div id="trayDice" class="traydice"></div>
+    <div class="traycfg">
+      <span>Dice <button class="step" id="trayMinus" aria-label="Fewer dice">−</button><b id="trayCount">1</b><button class="step" id="trayPlus" aria-label="More dice">+</button></span>
+      <span>Modifier <button class="step" id="modMinus" aria-label="Lower modifier">−</button><b id="trayMod">+0</b><button class="step" id="modPlus" aria-label="Raise modifier">+</button></span>
+    </div>
+    <div id="trayOut" class="trayout" aria-live="polite"><span class="soft">Tap a die to roll.</span></div>
+    <ul id="trayHist" class="trayhist"></ul>
+  </div>
+
+  <div id="rollOv" class="rollov" hidden role="status" aria-live="assertive">
+    <div class="rollbox"><div id="rollTitle" class="rtitle"></div><div id="rollDice" class="dicewrap"></div><div id="rollCalc" class="rcalc"></div><div id="rollVerdict" class="rverdict"></div><div class="rhint">Tap to continue</div></div>
+  </div>
+  <div id="modal" class="modalbg" hidden><div class="modal glass" id="modalBox" role="dialog" aria-modal="true"></div></div>
   <div id="toast" class="toast" role="status" hidden></div>
 </div>
-<noscript><p style="color:#fff;padding:2rem">Veilspan needs JavaScript to travel between dimensions.</p></noscript>
+<noscript><p style="color:#fff;padding:2rem">Veilspan needs JavaScript to run the game.</p></noscript>
 <script src="img-b64.js"></script>
+<script src="data.js"></script>
+<script src="content.js"></script>
+<script src="story.js"></script>
+<script src="rules.js"></script>
+<script src="portrait.js"></script>
+<script src="card.js"></script>
+<script src="ui.js"></script>
+<script src="adventure.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
